@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>README.md</title>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+    
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+html,footer,header{
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Custom MD PDF CSS
+ */
+html,footer,header{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+
+ }
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+<link rel="stylesheet" href="file:///Users/bagasxy/final-project-promob/final-project-mobile-programming-tim-event-management-app/R%3A%5C2.Travail%5C1.Enseignement%5CCours%5C_1.Outils%5C2.Developpement%5C1.SCSS%5Cmain.css" type="text/css"><link rel="stylesheet" href="file:///Users/bagasxy/final-project-promob/final-project-mobile-programming-tim-event-management-app/D%3A%5Crdaros%5CCours%5C_1.Outils%5C2.Developpement%5C1.SCSS%5Cmain.css" type="text/css">
+</head>
+
+<body>
+    <h1 id="%F0%9F%93%81-database-setup-scripts">📁 Database Setup Scripts</h1>
+<p>Folder ini berisi script SQL untuk setup database COMMITTEE+ di Supabase.</p>
+<h2 id="%F0%9F%93%84-file-file">📄 File-file:</h2>
+<h3 id="1-databasecleanupsql">1. <code>database_cleanup.sql</code></h3>
+<p><strong>Fungsi:</strong> Menghapus semua tabel database untuk clean setup.</p>
+<p>⚠️ <strong>WARNING:</strong> Script ini akan <strong>MENGHAPUS SEMUA DATA</strong>!</p>
+<p><strong>Cara Pakai:</strong></p>
+<ol>
+<li>Buka Supabase Dashboard → SQL Editor → New Query</li>
+<li>Copy &amp; paste isi <code>database_cleanup.sql</code></li>
+<li>Klik <strong>RUN</strong> ▶️</li>
+<li>Semua tabel akan terhapus</li>
+</ol>
+<p><strong>Kapan Digunakan:</strong></p>
+<ul>
+<li>Setup ulang database dari awal</li>
+<li>Menghapus data testing</li>
+<li>Reset database sebelum production</li>
+</ul>
+<hr>
+<h3 id="2-invitesystemmigrationsql-new---pending">2. <code>invite_system_migration.sql</code> <em>(NEW - Pending)</em></h3>
+<p><strong>Fungsi:</strong> Tambahkan field untuk sistem invite member.</p>
+<p><strong>Fields yang Ditambahkan:</strong></p>
+<ul>
+<li><code>events.invite_code</code> - Kode unik event dalam format COMAB12</li>
+<li><code>events.max_team_size</code> - Limit maksimal anggota event</li>
+<li><code>event_members.invite_status</code> - Status invite ('pending', 'accepted', 'rejected')</li>
+</ul>
+<p><strong>Cara Pakai:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">-- Run after database_setup_approach2.sql</span>
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> <span class="hljs-keyword">events</span> <span class="hljs-keyword">ADD</span> <span class="hljs-keyword">COLUMN</span> <span class="hljs-keyword">IF</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> invite_code <span class="hljs-built_in">TEXT</span> <span class="hljs-keyword">UNIQUE</span>;
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> <span class="hljs-keyword">events</span> <span class="hljs-keyword">ADD</span> <span class="hljs-keyword">COLUMN</span> <span class="hljs-keyword">IF</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> max_team_size <span class="hljs-built_in">INTEGER</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-number">50</span>;
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TABLE</span> event_members <span class="hljs-keyword">ADD</span> <span class="hljs-keyword">COLUMN</span> <span class="hljs-keyword">IF</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> invite_status <span class="hljs-built_in">TEXT</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">'accepted'</span> <span class="hljs-keyword">CHECK</span> (invite_status <span class="hljs-keyword">IN</span> (<span class="hljs-string">'pending'</span>, <span class="hljs-string">'accepted'</span>, <span class="hljs-string">'rejected'</span>));
+</div></code></pre>
+<hr>
+<h3 id="3-databasesetupapproach2sql">3. <code>database_setup_approach2.sql</code></h3>
+<h3 id="2-databasesetupapproach2sql">2. <code>database_setup_approach2.sql</code></h3>
+<p><strong>Fungsi:</strong> Membuat 9 tabel database lengkap dengan RLS policies, indexes, dan triggers.</p>
+<p><strong>Approach:</strong> Menggunakan <code>DEFERRABLE INITIALLY DEFERRED</code> constraint untuk handle circular dependency antara <code>events</code> ↔ <code>event_members</code>.</p>
+<p><strong>Cara Pakai:</strong></p>
+<ol>
+<li>Buka Supabase Dashboard → SQL Editor → New Query</li>
+<li>Copy &amp; paste isi <code>database_setup_approach2.sql</code></li>
+<li>Klik <strong>RUN</strong> ▶️</li>
+<li>Verify di Table Editor bahwa 9 tabel sudah dibuat</li>
+</ol>
+<p><strong>Tabel yang Dibuat:</strong></p>
+<ol>
+<li>✅ <code>profiles</code> - Profil user</li>
+<li>✅ <code>events</code> - Data event</li>
+<li>✅ <code>divisions</code> - Divisi/tim dalam event</li>
+<li>✅ <code>event_members</code> - Anggota event dengan role</li>
+<li>✅ <code>tasks</code> - Task yang harus diselesaikan</li>
+<li>✅ <code>task_assignees</code> - Assignment task</li>
+<li>✅ <code>task_comments</code> - Diskusi di task</li>
+<li>✅ <code>documents</code> - File attachments</li>
+<li>✅ <code>activity_logs</code> - Timeline aktivitas</li>
+</ol>
+<p><strong>Fitur:</strong></p>
+<ul>
+<li>✅ Row Level Security (RLS) enabled</li>
+<li>✅ RLS Policies untuk permissions</li>
+<li>✅ Indexes untuk performance</li>
+<li>✅ Auto-update <code>updated_at</code> timestamps</li>
+<li>✅ Validasi data dengan CHECK constraints</li>
+<li>✅ Cascade delete untuk data consistency</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%9A%80-quick-start">🚀 Quick Start</h2>
+<h3 id="first-time-setup">First Time Setup:</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># 1. Jalankan setup script</span>
+Run: database_setup_approach2.sql
+</div></code></pre>
+<h3 id="reset-database">Reset Database:</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># 1. Cleanup dulu</span>
+Run: database_cleanup.sql
+
+<span class="hljs-comment"># 2. Setup ulang</span>
+Run: database_setup_approach2.sql
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%93%8A-dokumentasi-lengkap">📊 Dokumentasi Lengkap</h2>
+<p>Untuk dokumentasi detail tentang schema database, relasi antar tabel, dan fitur-fitur yang akan dibangun, lihat:</p>
+<p>📖 <strong><a href="../../docs/DATABASE_SCHEMA_SUMMARY.md">DATABASE_SCHEMA_SUMMARY.md</a></strong></p>
+<p>Dokumentasi mencakup:</p>
+<ul>
+<li>Detail kolom setiap tabel</li>
+<li>Relasi antar tabel</li>
+<li>Fitur aplikasi terkait setiap tabel</li>
+<li>RLS policies</li>
+<li>Roadmap implementasi</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%94%A7-troubleshooting">🔧 Troubleshooting</h2>
+<h3 id="error-%22relation-does-not-exist%22">Error: &quot;relation does not exist&quot;</h3>
+<p><strong>Solusi:</strong> Jalankan cleanup dulu, baru setup ulang.</p>
+<h3 id="error-%22duplicate-key-value%22">Error: &quot;duplicate key value&quot;</h3>
+<p><strong>Solusi:</strong> Ada data konflik. Cleanup lalu setup ulang.</p>
+<h3 id="error-%22permission-denied%22">Error: &quot;permission denied&quot;</h3>
+<p><strong>Solusi:</strong> Pastikan RLS policies sudah dibuat dengan benar.</p>
+<h3 id="circular-dependency-issue">Circular Dependency Issue</h3>
+<p><strong>Solusi:</strong> Sudah diselesaikan dengan DEFERRABLE constraint di Approach 2.</p>
+<hr>
+<h2 id="%F0%9F%93%9D-notes">📝 Notes</h2>
+<ul>
+<li>Script menggunakan <code>IF NOT EXISTS</code> jadi aman dijalankan multiple times</li>
+<li>Semua script dalam transaction (<code>BEGIN</code>...<code>COMMIT</code>) jadi atomic</li>
+<li>Jika ada error, semua perubahan akan di-rollback</li>
+<li>Test script di development dulu sebelum production!</li>
+</ul>
+<hr>
+<p><strong>Last Updated:</strong> November 2025<br>
+<strong>Version:</strong> 1.0</p>
+
+</body>
+
+</html>

@@ -1,0 +1,158 @@
+// ====================================================================
+// IMPLEMENTATION EXAMPLE: ADD EDIT LOGO/BANNER TO EVENT DETAIL SCREEN
+// ====================================================================
+// Add this to EventDetailScreen.tsx options menu
+// ====================================================================
+
+// 1. Add "Edit Images" option to options menu
+<Modal visible={showOptions} transparent animationType="fade" onRequestClose={() => setShowOptions(false)}>
+  <TouchableOpacity style={styles.modalOverlay} onPress={() => setShowOptions(false)}>
+    <View style={styles.optionsMenu}>
+      <TouchableOpacity
+        style={styles.optionButton}
+        onPress={() => {
+          setShowOptions(false);
+          // Navigate to edit images screen
+          navigation.navigate('EditEventImages', {
+            eventId: eventData.id,
+            eventName: eventData.name,
+            currentLogo: eventData.logo_url,
+            currentBanner: eventData.banner_url,
+            onImagesUpdated: (logo: string, banner: string) => {
+              // Optional callback to refresh local state
+              setEventData(prev => ({
+                ...prev,
+                logo_url: logo,
+                banner_url: banner
+              }));
+            }
+          });
+        }}
+      >
+        <Text style={styles.optionText}>Edit Logo & Banner</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.optionButton}
+        onPress={() => {
+          setShowOptions(false);
+          navigation.navigate('InviteMember', { eventId });
+        }}
+      >
+        <Text style={styles.optionText}>Invite</Text>
+      </TouchableOpacity>
+
+      {canEdit && (
+        <TouchableOpacity
+          style={styles.optionButton}
+          onPress={() => { setIsEditing(true); setShowOptions(false); }}
+        >
+          <Text style={styles.optionText}>Edit Event</Text>
+        </TouchableOpacity>
+      )}
+
+      {isOwner && (
+        <TouchableOpacity style={styles.optionButton} onPress={() => { setShowOptions(false); handleDelete(); }}>
+          <Text style={[styles.optionText, { color: COLORS.danger }]}>Delete Event</Text>
+        </TouchableOpacity>
+      )}
+
+      <TouchableOpacity style={styles.optionButton} onPress={() => setShowOptions(false)}>
+        <Text style={styles.optionText}>Cancel</Text>
+      </TouchableOpacity>
+    </View>
+  </TouchableOpacity>
+</Modal>
+
+// ====================================================================
+// 2. UPDATE BANNER LOGO TO BE CLICKABLE FOR QUICK EDIT
+// ====================================================================
+// Modify bannerLogo TouchableOpacity to navigate to edit images
+
+<TouchableOpacity
+  style={styles.bannerLogo}
+  onPress={() => {
+    if (isOwner) {
+      navigation.navigate('EditEventImages', {
+        eventId: eventData.id,
+        eventName: eventData.name,
+        currentLogo: eventData.logo_url,
+        currentBanner: eventData.banner_url,
+      });
+    }
+  }}
+>
+  {eventData.logo_url ? (
+    <Image
+      source={{ uri: eventData.logo_url }}
+      style={styles.placeholderImage}
+      resizeMode="cover"
+    />
+  ) : (
+    <Image
+      source={require('../../assets/images/logo-committee+.png')}
+      style={styles.placeholderImage}
+      resizeMode="contain"
+    />
+  )}
+  {isOwner && (
+    <View style={styles.editLogoButton}>
+      <Ionicons name="pencil" size={10} color={COLORS.textWhite} />
+    </View>
+  )}
+</TouchableOpacity>
+
+// ====================================================================
+// 3. ADD LOGO SUPPORT TO BANNER DISPLAY
+// ====================================================================
+// Update bannerLogo style to show uploaded logo
+
+// In bannerLogoContainer
+eventData.logo_url ? (
+  <Image
+    source={{ uri: eventData.logo_url }}
+    style={styles.bannerLogoImage}
+    resizeMode="cover"
+  />
+) : (
+  <View style={styles.bannerLogo}>
+    {/* existing placeholder */}
+  </View>
+)
+
+// Add bannerLogoImage style
+bannerLogoImage: {
+  width: 50,
+  height: 50,
+  borderRadius: 25,
+  borderWidth: 2,
+  borderColor: 'rgba(255, 255, 255, 0.5)',
+},
+
+// ====================================================================
+// 4. UPDATE EVENT DATA FETCH TO INCLUDE LOGO/BANNER
+// ====================================================================
+// Modify getEventById to include logo_url and banner_url
+
+const { data: event } = await supabase
+  .from('events')
+  .select(`
+    *,
+    logo_url,
+    banner_url
+  `)
+  .eq('id', eventId)
+  .single();
+
+// ====================================================================
+// 5. USAGE FLOW:
+// ====================================================================
+// 1. User taps "⋮" options button in event detail header
+// 2. Selects "Edit Logo & Banner"
+// 3. Opens EditEventImagesScreen with ImagePicker components
+// 4. User can upload logo (square, for event branding)
+// 5. User can upload banner (wide, for event header)
+// 6. Images upload to Supabase Storage bucket 'event-images'
+// 7. URLs save to events table logo_url/banner_url columns
+// 8. Event detail screen shows updated images
+// ====================================================================
